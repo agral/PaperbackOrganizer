@@ -2,12 +2,19 @@
 
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, landscape
+import Render
+
 
 def main():
-    c = canvas.Canvas("Notepad.pdf", pagesize=landscape(A4), bottomup=0)
+    PAGE_SIZE = landscape(A4)
+    c = canvas.Canvas("Notepad.pdf", PAGE_SIZE, bottomup=0)
     c.drawString(100, 100, "Hello, World!")
+
+    Render.middleCutMark(c, PAGE_SIZE, None)
+
     c.showPage()
     c.save()
+
 
 if __name__ == "__main__":
     main()
