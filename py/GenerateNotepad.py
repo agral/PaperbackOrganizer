@@ -11,6 +11,7 @@ def main():
     c.drawString(100, 100, "Hello, World!")
 
     Render.middleCutMark(c, PAGE_SIZE, None)
+    Render.punchholeMarks(c, PAGE_SIZE)
 
     c.showPage()
     c.save()
