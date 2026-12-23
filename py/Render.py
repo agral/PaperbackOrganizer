@@ -66,3 +66,14 @@ def squareGrid(canvas, r: Rectangle):
     path.lineTo(r.x1, r.y1)
     path.close()
     canvas.drawPath(path)
+
+
+def summarySpace(canvas, r: Rectangle):
+    """Draws two lines serving as summary space.
+    The lines are drawn at the top and the bottom of the provided Rectangle r."""
+    canvas.setStrokeColorRGB(0, 0, 0)
+    canvas.setLineWidth(0.1 * mm)
+    canvas.setDash(1, 3)  # sets the dash style: one dot on, three dots off.
+    canvas.line(r.x1, r.y1, r.x2, r.y1)
+    canvas.line(r.x1, r.y2, r.x2, r.y2)
+    canvas.setDash(1, 0)  # re-set the dash style back to "all dots on".
