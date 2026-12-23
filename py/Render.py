@@ -9,6 +9,14 @@ pages in the organizer.
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 
+from Geometry import Rectangle
+
+
+def float_range(start, stop, increment):  # so that we can use range() with floats
+    while start < stop:
+        yield start
+        start += increment
+
 
 def middleCutMark(canvas, pagesize, overrides):
     """Draws the vertical line where the A4 page should be cut in two."""
@@ -33,3 +41,28 @@ def punchholeMarks(canvas, pagesize):
         canvas.line(xHolesL, y - S, xHolesL, y + S)
         canvas.line(xHolesR - S, y, xHolesR + S, y)
         canvas.line(xHolesR, y - S, xHolesR, y + S)
+
+
+def squareGrid(canvas, r: Rectangle):
+    """Draws the square grid for note taking. This takes the most space on the printed page."""
+    GRID_SIZE = 5 * mm
+
+    canvas.setStrokeColorRGB(0.75, 0.75, 0.75)
+    canvas.setLineWidth(0.2 * mm)
+    for x in float_range(r.x1 + GRID_SIZE, r.x2, GRID_SIZE):  # draw the vertical bars:
+        canvas.line(x, r.y1, x, r.y2)
+    for y in float_range(r.y1 + GRID_SIZE, r.y2, GRID_SIZE):  # draw horizontal bars:
+        canvas.line(r.x1, y, r.x2, y)
+
+    # Then draw the outline with slightly darker and wider line style:
+    canvas.setLineJoin(2)  # "square-like" joints
+    canvas.setLineWidth(0.5 * mm)
+    canvas.setStrokeColorRGB(0.55, 0.55, 0.55)
+    path = canvas.beginPath()
+    path.moveTo(r.x1, r.y1)
+    path.lineTo(r.x2, r.y1)
+    path.lineTo(r.x2, r.y2)
+    path.lineTo(r.x1, r.y2)
+    path.lineTo(r.x1, r.y1)
+    path.close()
+    canvas.drawPath(path)

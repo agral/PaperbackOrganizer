@@ -2,6 +2,8 @@
 
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.units import mm
+from Geometry import Rectangle
 import Render
 
 
@@ -12,6 +14,8 @@ def main():
 
     Render.middleCutMark(c, PAGE_SIZE, None)
     Render.punchholeMarks(c, PAGE_SIZE)
+
+    Render.squareGrid(c, Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm))
 
     c.showPage()
     c.save()
