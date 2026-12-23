@@ -16,6 +16,12 @@ def main():
     Render.punchholeMarks(c, PAGE_SIZE)
 
     Render.squareGrid(c, Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm))
+    Render.squareGrid(
+        c,
+        Rectangle(
+            PAGE_SIZE[0] - (125 * mm), 10 * mm, PAGE_SIZE[0] - (15 * mm), 185 * mm
+        ),
+    )
 
     c.showPage()
     c.save()
