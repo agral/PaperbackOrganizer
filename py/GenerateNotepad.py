@@ -29,6 +29,10 @@ def main():
         ),
     )
 
+    Render.calendarSpace(
+        c, Rectangle(126 * mm, 10 * mm, PAGE_SIZE[0] / 2 - (1 * mm), 185 * mm)
+    )
+
     c.showPage()
     c.save()
 

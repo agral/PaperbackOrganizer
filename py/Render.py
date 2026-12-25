@@ -6,6 +6,9 @@ Render is a module for rendering the common elements
 pages in the organizer.
 """
 
+import calendar
+import datetime
+
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 
@@ -77,3 +80,17 @@ def summarySpace(canvas, r: Rectangle):
     canvas.line(r.x1, r.y1, r.x2, r.y1)
     canvas.line(r.x1, r.y2, r.x2, r.y2)
     canvas.setDash(1, 0)  # re-set the dash style back to "all dots on".
+
+
+def calendarSpace(canvas, r: Rectangle):
+    """Draws the calendar in the provided space."""
+    today = datetime.datetime.today()
+    year, month = today.year, today.month
+    # canvas.setFont("Monospace", 5)
+    canvas.setFillColorRGB(0.55, 0.55, 0.55)
+    canvas.drawString(r.x1, r.y1, "Calendar")
+    for deltaM in range(10):
+        text = calendar.month(year, month)
+        lines = text.split("\n")
+        for line in lines:
+            print(line)
