@@ -16,13 +16,8 @@ def main():
     Render.squareGrid(c, Page.SQUARE_GRID_L)
     Render.squareGrid(c, Page.SQUARE_GRID_R)
 
-    Render.summarySpace(c, Rectangle(15 * mm, 193 * mm, 125 * mm, 201 * mm))
-    Render.summarySpace(
-        c,
-        Rectangle(
-            PAGE_SIZE[0] - (125 * mm), 193 * mm, PAGE_SIZE[0] - (15 * mm), 201 * mm
-        ),
-    )
+    Render.summarySpace(c, Page.SUMMARY_SPACE_L)
+    Render.summarySpace(c, Page.SUMMARY_SPACE_R)
 
     """
     Render.calendarSpace(

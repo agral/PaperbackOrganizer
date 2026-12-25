@@ -25,3 +25,5 @@ class Page:
     W, H = SIZE[0], SIZE[1]
     SQUARE_GRID_L = Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm)
     SQUARE_GRID_R = Rectangle(W - (125 * mm), 10 * mm, W - (15 * mm), 185 * mm)
+    SUMMARY_SPACE_L = Rectangle(15 * mm, 193 * mm, 125 * mm, 201 * mm)
+    SUMMARY_SPACE_R = Rectangle(W - (125 * mm), 193 * mm, W - (15 * mm), 201 * mm)
