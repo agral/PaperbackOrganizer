@@ -11,7 +11,7 @@ def main():
     c = canvas.Canvas("Notepad.pdf", PAGE_SIZE, bottomup=0)
     c.drawString(100, 100, "Hello, World!")
 
-    Render.middleCutMark(c, PAGE_SIZE, None)
+    Render.middleCutMark(c)
     Render.punchholeMarks(c, PAGE_SIZE)
     Render.squareGrid(c, Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm))
     Render.squareGrid(

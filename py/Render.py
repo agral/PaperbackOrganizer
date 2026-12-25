@@ -12,7 +12,7 @@ import datetime
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 
-from Geometry import Rectangle
+from Geometry import Rectangle, Page
 
 
 def float_range(start, stop, increment):  # so that we can use range() with floats
@@ -21,10 +21,10 @@ def float_range(start, stop, increment):  # so that we can use range() with floa
         start += increment
 
 
-def middleCutMark(canvas, pagesize, overrides):
+def middleCutMark(canvas):
     """Draws the vertical line where the A4 page should be cut in two."""
-    x = 0.5 * pagesize[0]
-    yStart, yEnd = 10 * mm, pagesize[1] - (10 * mm)
+    x = 0.5 * Page.W
+    yStart, yEnd = 10 * mm, Page.H - (10 * mm)
     canvas.setStrokeColorRGB(0.67, 0.67, 0.67)
     canvas.setLineWidth(0.1 * mm)
     canvas.line(x, yStart, x, yEnd)
