@@ -23,3 +23,5 @@ class Page:
 
     SIZE = landscape(A4)
     W, H = SIZE[0], SIZE[1]
+    SQUARE_GRID_L = Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm)
+    SQUARE_GRID_R = Rectangle(W - (125 * mm), 10 * mm, W - (15 * mm), 185 * mm)

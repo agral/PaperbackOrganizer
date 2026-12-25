@@ -13,13 +13,8 @@ def main():
 
     Render.middleCutMark(c)
     Render.punchholeMarks(c)
-    Render.squareGrid(c, Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm))
-    Render.squareGrid(
-        c,
-        Rectangle(
-            PAGE_SIZE[0] - (125 * mm), 10 * mm, PAGE_SIZE[0] - (15 * mm), 185 * mm
-        ),
-    )
+    Render.squareGrid(c, Page.SQUARE_GRID_L)
+    Render.squareGrid(c, Page.SQUARE_GRID_R)
 
     Render.summarySpace(c, Rectangle(15 * mm, 193 * mm, 125 * mm, 201 * mm))
     Render.summarySpace(
