@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 
 """
-Contains geometrical primitives.
+Contains geometrical coordinates that describe the page layout.
 """
+
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.units import mm
 
 
 class Rectangle:
@@ -13,3 +16,10 @@ class Rectangle:
         self.y1 = yStart
         self.x2 = xEnd
         self.y2 = yEnd
+
+
+class Page:
+    """Contains geometrical coordinates of a (generic) organizer's page"""
+
+    SIZE = landscape(A4)
+    W, H = SIZE[0], SIZE[1]

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 
 from reportlab.pdfgen import canvas
-from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
-from Geometry import Rectangle
+from Geometry import Rectangle, Page
 import Render
 
 
 def main():
-    PAGE_SIZE = landscape(A4)
+    PAGE_SIZE = Page.SIZE
     c = canvas.Canvas("Notepad.pdf", PAGE_SIZE, bottomup=0)
     c.drawString(100, 100, "Hello, World!")
 
