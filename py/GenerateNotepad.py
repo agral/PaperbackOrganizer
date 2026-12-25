@@ -12,7 +12,7 @@ def main():
     c.drawString(100, 100, "Hello, World!")
 
     Render.middleCutMark(c)
-    Render.punchholeMarks(c, PAGE_SIZE)
+    Render.punchholeMarks(c)
     Render.squareGrid(c, Rectangle(15 * mm, 10 * mm, 125 * mm, 185 * mm))
     Render.squareGrid(
         c,
