@@ -4,6 +4,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from Geometry import Rectangle, Page
 import Render
+from Assets import Assets
 
 
 def main():
@@ -30,6 +31,8 @@ def main():
 
     c.showPage()
     c.save()
+
+    print(Assets.getAssetsPath())
 
 
 if __name__ == "__main__":
