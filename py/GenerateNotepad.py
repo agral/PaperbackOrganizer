@@ -25,6 +25,9 @@ def main():
     )
     """
 
+    Render.bottomCorner(c, Page.CORNER_L)
+    Render.bottomCorner(c, Page.CORNER_R)
+
     c.showPage()
     c.save()
 

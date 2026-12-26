@@ -82,6 +82,18 @@ def summarySpace(canvas, r: Rectangle):
     canvas.setDash(1, 0)  # re-set the dash style back to "all dots on".
 
 
+def bottomCorner(canvas, r: Rectangle):
+    """Draws the extra fluff that goes into the bottom corner."""
+    path = canvas.beginPath()
+    path.moveTo(r.x1, r.y1)
+    path.lineTo(r.x2, r.y1)
+    path.lineTo(r.x2, r.y2)
+    path.lineTo(r.x1, r.y2)
+    path.lineTo(r.x1, r.y1)
+    path.close()
+    canvas.drawPath(path)
+
+
 def calendarSpace(canvas, r: Rectangle):
     """Draws the calendar in the provided space."""
     today = datetime.datetime.today()
