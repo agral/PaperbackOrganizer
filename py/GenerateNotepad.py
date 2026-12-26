@@ -20,11 +20,8 @@ def main():
     Render.summarySpace(c, Page.SUMMARY_SPACE_L)
     Render.summarySpace(c, Page.SUMMARY_SPACE_R)
 
-    """
-    Render.calendarSpace(
-        c, Rectangle(126 * mm, 10 * mm, PAGE_SIZE[0] / 2 - (1 * mm), 185 * mm)
-    )
-    """
+    Render.calendarSpace(c, Page.CALENDAR_L)
+    Render.calendarSpace(c, Page.CALENDAR_R)
 
     Render.bottomCorner(c, Page.CORNER_L)
     Render.bottomCorner(c, Page.CORNER_R)

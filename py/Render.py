@@ -98,14 +98,22 @@ def calendarSpace(canvas, r: Rectangle):
     """Draws the calendar in the provided space."""
     today = datetime.datetime.today()
     year, month = today.year, today.month
-    # canvas.setFont("Monospace", 5)
+    x, y = r.x1, r.y1
+    canvas.setFont("NotoMono", 5)
     canvas.setFillColorRGB(0.55, 0.55, 0.55)
-    canvas.drawString(r.x1, r.y1, "Calendar")
     for deltaM in range(10):
         text = calendar.month(year, month)
         lines = text.split("\n")
         for line in lines:
-            print(line)
+            if "Mo Tu We Th Fr Sa Su" in line:
+                continue
+            canvas.drawString(x, y, line)
+            y += 6
+        y += 6  # An extra newline separating months.
+        month += 1
+        if month > 12:
+            month = 1
+            year += 1
 
 
 def debugInfo(canvas):
