@@ -111,4 +111,5 @@ def calendarSpace(canvas, r: Rectangle):
 def debugInfo(canvas):
     nowstr = str(datetime.datetime.now())
     canvas.setFillColorRGB(0.1, 0.75, 0.1)
+    canvas.setFont("NotoMono", 8)
     canvas.drawString(50 * mm, 7 * mm, nowstr)
