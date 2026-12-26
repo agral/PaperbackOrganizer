@@ -9,8 +9,7 @@ from Filesystem import Filesystem
 
 def main():
     fs = Filesystem()
-    PAGE_SIZE = Page.SIZE
-    c = canvas.Canvas(fs.getPdfNotepadPath(), PAGE_SIZE, bottomup=0)
+    c = canvas.Canvas(fs.getPdfNotepadPath(), Page.SIZE, bottomup=0)
     c.drawString(100, 100, "Hello, World!")
 
     Render.middleCutMark(c)
