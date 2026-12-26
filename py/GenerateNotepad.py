@@ -11,7 +11,6 @@ def main():
     fs = Filesystem()
     fs.registerCustomFonts()
     c = canvas.Canvas(fs.getPdfNotepadPath(), Page.SIZE, bottomup=0)
-    c.drawString(100, 100, "Hello, World!")
 
     Render.middleCutMark(c)
     Render.punchholeMarks(c)
