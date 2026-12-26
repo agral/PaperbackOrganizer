@@ -4,13 +4,13 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from Geometry import Rectangle, Page
 import Render
-from Assets import Assets
+from Filesystem import Filesystem
 
 
 def main():
-    assets = Assets()
+    fs = Filesystem()
     PAGE_SIZE = Page.SIZE
-    c = canvas.Canvas(assets.getPdfNotepadPath(), PAGE_SIZE, bottomup=0)
+    c = canvas.Canvas(fs.getPdfNotepadPath(), PAGE_SIZE, bottomup=0)
     c.drawString(100, 100, "Hello, World!")
 
     Render.middleCutMark(c)

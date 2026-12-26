@@ -3,8 +3,8 @@
 import os
 
 
-class Assets:
-    """Manages external assets: fonts, images, etc."""
+class Filesystem:
+    """Manages the interaction with the file system."""
 
     def __init__(self):
         dir_source = os.path.dirname(os.path.realpath(__file__))
