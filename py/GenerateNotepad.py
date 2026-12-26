@@ -8,8 +8,9 @@ from Assets import Assets
 
 
 def main():
+    assets = Assets()
     PAGE_SIZE = Page.SIZE
-    c = canvas.Canvas("Notepad.pdf", PAGE_SIZE, bottomup=0)
+    c = canvas.Canvas(assets.getPdfNotepadPath(), PAGE_SIZE, bottomup=0)
     c.drawString(100, 100, "Hello, World!")
 
     Render.middleCutMark(c)
@@ -31,8 +32,6 @@ def main():
 
     c.showPage()
     c.save()
-
-    print(Assets.getAssetsPath())
 
 
 if __name__ == "__main__":
