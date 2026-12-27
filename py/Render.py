@@ -83,7 +83,7 @@ def summarySpace(canvas, r: Rectangle):
     canvas.setDash(1, 0)  # re-set the dash style back to "all dots on".
 
 
-def bottomCorner(canvas, r: Rectangle, fs: Filesystem):
+def bottomCorner(canvas, r: Rectangle, logo_r: Rectangle, fs: Filesystem):
     """Draws the extra fluff that goes into the bottom corner."""
     path = canvas.beginPath()
     path.moveTo(r.x1, r.y1)
@@ -100,8 +100,10 @@ def bottomCorner(canvas, r: Rectangle, fs: Filesystem):
     canvas.scale(1, -1)
     canvas.drawImage(
         fs.getImgGralinskiPath(),
-        r.x1 + (6 * mm),
-        -r.y1 - (12 * mm),  # Note #2: y must be negative in this mode (scale applied).
+        logo_r.x1,
+        -(
+            logo_r.y1 + (10 * mm)
+        ),  # Note #2: y must be negative in this mode (scale applied).
         width=10 * mm,
         height=10 * mm,
         preserveAspectRatio=True,
@@ -109,6 +111,15 @@ def bottomCorner(canvas, r: Rectangle, fs: Filesystem):
         mask="auto",
     )
     canvas.restoreState()
+
+    path = canvas.beginPath()
+    path.moveTo(logo_r.x1, logo_r.y1)
+    path.lineTo(logo_r.x2, logo_r.y1)
+    path.lineTo(logo_r.x2, logo_r.y2)
+    path.lineTo(logo_r.x1, logo_r.y2)
+    path.lineTo(logo_r.x1, logo_r.y1)
+    path.close()
+    canvas.drawPath(path)
 
 
 def calendarSpace(canvas, r: Rectangle):
