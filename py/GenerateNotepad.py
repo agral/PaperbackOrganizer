@@ -23,8 +23,8 @@ def main():
     Render.calendarSpace(c, Page.CALENDAR_L)
     Render.calendarSpace(c, Page.CALENDAR_R)
 
-    Render.bottomCorner(c, Page.CORNER_L)
-    Render.bottomCorner(c, Page.CORNER_R)
+    Render.bottomCorner(c, Page.CORNER_L, fs)
+    Render.bottomCorner(c, Page.CORNER_R, fs)
     Render.debugInfo(c)
 
     c.showPage()
