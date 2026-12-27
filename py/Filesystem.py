@@ -40,6 +40,8 @@ class Filesystem:
     def registerCustomFonts(self) -> None:
         notoMonoRegularTTF = os.path.join(self.dir_assets, "NotoMono-Regular.ttf")
         pdfmetrics.registerFont(TTFont("NotoMono", notoMonoRegularTTF))
+        notoSansRegularTTF = os.path.join(self.dir_assets, "NotoSans-Regular.ttf")
+        pdfmetrics.registerFont(TTFont("NotoSans", notoSansRegularTTF))
 
     def getImgGralinskiPath(self) -> str:
         return os.path.join(self.dir_assets, "Gralinski-logo-black-300.png")

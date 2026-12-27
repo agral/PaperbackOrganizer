@@ -111,14 +111,13 @@ def bottomCorner(canvas, r: Rectangle, logo_r: Rectangle, fs: Filesystem):
     )
     canvas.restoreState()
 
-    path = canvas.beginPath()
-    path.moveTo(logo_r.x1, logo_r.y1)
-    path.lineTo(logo_r.x2, logo_r.y1)
-    path.lineTo(logo_r.x2, logo_r.y2)
-    path.lineTo(logo_r.x1, logo_r.y2)
-    path.lineTo(logo_r.x1, logo_r.y1)
-    path.close()
-    canvas.drawPath(path)
+    canvas.setFillColorRGB(0.1, 0.1, 0.1)
+    canvas.setFont("NotoSans", 10)
+    caption = "gralin.ski"
+    width = canvas.stringWidth(caption)
+
+    x = r.x1 + 0.5 * (r.x2 - r.x1 - width)
+    canvas.drawString(x, logo_r.y2 + (4 * mm), caption)
 
 
 def calendarSpace(canvas, r: Rectangle):
