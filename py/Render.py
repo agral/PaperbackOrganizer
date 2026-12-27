@@ -85,14 +85,16 @@ def summarySpace(canvas, r: Rectangle):
 
 def bottomCorner(canvas, r: Rectangle, logo_r: Rectangle, fs: Filesystem):
     """Draws the extra fluff that goes into the bottom corner."""
-    path = canvas.beginPath()
-    path.moveTo(r.x1, r.y1)
-    path.lineTo(r.x2, r.y1)
-    path.lineTo(r.x2, r.y2)
-    path.lineTo(r.x1, r.y2)
-    path.lineTo(r.x1, r.y1)
-    path.close()
-    canvas.drawPath(path)
+
+    canvas.setStrokeColorRGB(0.8, 0.8, 0.8)
+    canvas.setLineWidth(0.5 * mm)
+    canvas.line(r.x1 + (3 * mm), r.y1, r.x2 - (3 * mm), r.y1)
+    # A bit of a hack. If we're on the right side, want to draw the line
+    # on the right edge of the bounding box.
+    if r.x1 < 0.5 * Page.W:
+        canvas.line(r.x1, r.y1 + (3 * mm), r.x1, r.y2)
+    else:
+        canvas.line(r.x2, r.y1 + (3 * mm), r.x2, r.y2)
 
     # Note: bottomup=0 causes all rendered images to be flipped on Y-axis.
     # To render images properly, apply -1 scale for the image only:
