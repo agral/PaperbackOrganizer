@@ -25,7 +25,7 @@ def main():
 
     Render.bottomCorner(c, Page.CORNER_L, Page.LOGO_L, fs)
     Render.bottomCorner(c, Page.CORNER_R, Page.LOGO_R, fs)
-    Render.debugInfo(c)
+    # Render.debugInfo(c)
 
     c.showPage()
     c.save()
