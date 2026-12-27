@@ -71,10 +71,18 @@ def squareGrid(canvas, r: Rectangle):
     path.close()
     canvas.drawPath(path)
 
-    # Draws the title bar on the top:
+    # Draws the title and the date bars on the top:
     canvas.setStrokeColorRGB(0.1, 0.1, 0.1)
     canvas.setLineWidth(0.3 * mm)
     canvas.line(r.x1 + (10 * mm), r.y1 - (1 * mm), r.x2 - (10 * mm), r.y1 - (1 * mm))
+    if r.x1 < 0.5 * Page.W:
+        canvas.line(
+            r.x2 + (3 * mm), r.y1 - (1 * mm), (0.5 * Page.W) - (3 * mm), r.y1 - (1 * mm)
+        )
+    else:
+        canvas.line(
+            (0.5 * Page.W) + (3 * mm), r.y1 - (1 * mm), r.x1 - (3 * mm), r.y1 - (1 * mm)
+        )
 
 
 def summarySpace(canvas, r: Rectangle):
