@@ -71,6 +71,11 @@ def squareGrid(canvas, r: Rectangle):
     path.close()
     canvas.drawPath(path)
 
+    # Draws the title bar on the top:
+    canvas.setStrokeColorRGB(0.1, 0.1, 0.1)
+    canvas.setLineWidth(0.3 * mm)
+    canvas.line(r.x1 + (10 * mm), r.y1 - (1 * mm), r.x2 - (10 * mm), r.y1 - (1 * mm))
+
 
 def summarySpace(canvas, r: Rectangle):
     """Draws two lines serving as summary space.
