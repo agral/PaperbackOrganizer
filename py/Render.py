@@ -98,14 +98,13 @@ def bottomCorner(canvas, r: Rectangle, logo_r: Rectangle, fs: Filesystem):
     # To render images properly, apply -1 scale for the image only:
     canvas.saveState()
     canvas.scale(1, -1)
+    w, h = logo_r.x2 - logo_r.x1, logo_r.y2 - logo_r.y1
     canvas.drawImage(
         fs.getImgGralinskiPath(),
         logo_r.x1,
-        -(
-            logo_r.y1 + (10 * mm)
-        ),  # Note #2: y must be negative in this mode (scale applied).
-        width=10 * mm,
-        height=10 * mm,
+        -logo_r.y1 - h,  # Note #2: y must be negative in this mode (scale applied).
+        width=w,
+        height=h,
         preserveAspectRatio=True,
         anchor="c",
         mask="auto",
